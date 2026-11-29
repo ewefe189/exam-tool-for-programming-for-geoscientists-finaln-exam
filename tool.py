@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import time
 """Clarification: This function is modified from homework3 that
 I submited to ESESIS
 Something I modify to make it to be used in more occasion:
@@ -129,7 +130,7 @@ some proper AI instruction is asked"""
 
 
 
-def quick_graph(grid_style, title, xlim, ylim, xlabel, ylabel):
+def quick_graph(grid_style, title, xlim, ylim, xlabel, ylabel, xticks, yticks):
     # For kwargs, we have '--' for default mode when
     # key "linestyle" not be found, and also all the common used kwargs is in
     # the grid(), title(), xlim(), ylim(), xlabel(), ylabel(), and the default
@@ -190,5 +191,25 @@ def quick_graph(grid_style, title, xlim, ylim, xlabel, ylabel):
     # write y-label for graph, as comment above as x-label
     else:
         plt.ylabel(ylabel)
+    # adjust xticks based on argument requirement
+    if type(xticks) is dict:
+        plt.xticks(rotation=xticks.get("rotation", 60),
+    fontweight=xticks.get("weight", 'normal'),
+    ha=xticks.get("ha", "center"),
+    va=xticks.get("va", "center"),
+    color=xticks.get("color", "black"))
+    else:
+        plt.xticks(rotation=60)
+    # adjust yticks based on argument requirement
+    if type(yticks) is dict:
+        plt.yticks(rotation=yticks.get("rotation", 0),
+    fontweight=yticks.get("weight", 'normal'),
+    ha=yticks.get("ha", "center"),
+    va=yticks.get("va", "center"),
+    color=yticks.get("color", "black"))
+    else:
+        plt.yticks(rotation=0)
+    # make the graph fit the picture
+    plt.tight_layout()
     # show the drawed graph
     plt.show()
