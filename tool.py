@@ -1,5 +1,4 @@
 import matplotlib.pyplot as plt
-import time
 """Clarification: This function is modified from homework3 that
 I submited to ESESIS
 Something I modify to make it to be used in more occasion:
@@ -19,20 +18,44 @@ else:
         my_dict[s].append(float(l_1[n]))
     except ValueError:
         my_dict[s].append(l_1[n])
-original time: The work submission time in ESESIS
-modified time: 24/11/2026
-
+original form: The work submission time in ESESIS
+It is modified after the first submission
+AI using announcement: During debugging step, boarding the application of the function
+and comment making, some proper AI suggestion is applied
 """
 """place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py"
 """
-# make a list by a csv to a dictionary,
-# para: ls is the list of csv by readlines all info contained
-# lst is the list of csv by read first line
-# When auto_convert is true, all numbers in str form
-# will be convert to integral and float
+# convert a list from a csv to a dictionary
 
 
-def dictify(ls, lst, auto_convert):
+def dictify(ls: list, lst: list, auto_convert: bool) -> dict:
+    """
+    This is for transfering a list from a csv to a dictionary
+
+    Args:
+        ls: This is the list of file data, please note that only one dimensional
+        array can be supported.
+        lst: This is the list of the header, and it is used for generating keys 
+        for the returned dict, please note that only one dimensional
+        array can be supported.
+        auto_convert: This is a bool switch to determine whether numbers in str 
+        will be converted to int or float form in the returned list
+    returns:
+        The return will be a dict, which is a processed dict of all the data
+        from the csv file, in a row of csv,
+        we have index, student number, and grade for a particular student.
+        example:
+        enter ls=['1,200001,79,A*', '2,200002,43,D', '3,200003,66,A'], set
+        auto_convert to True, lst=['index', 'student number', 'grade', 'level']
+        return
+        {'index':[1,2,3],'student number':
+        [200001,200002,200003],grade:[79,43,66], level:['A*','D','A']},
+        which means in the csv file, When auto_convert is False:
+        return
+        {'index':['1','2','3'], 'student number':
+        ['200001','200002','200003'], grade:['79','43','66'],
+        level:['A*','D','A']}
+    """
     # Create a empty dict
     my_dict = {}
     for i in lst:
@@ -70,23 +93,52 @@ def dictify(ls, lst, auto_convert):
 """Clarification: This function all written by me in after-class free time
 All things the function do is some easy and basic things, fetch data from
 original csv file, use dictify() above to process the data or just return raw
-one.
-written time: 24/11/2026
+one. it is a use of pre-write code from tool.py
+place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py"
 """
-"""place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py"
-"""
-
 # This is used for fetch all data from a csv file
-# rename_column can be a list if you want to rename the column of csv to what
-# you want in the returned dictionary.
-# para: file_name: str, rename_column(None/list), auto_convert: boolean
-# Is_dict will determine the form that function return
-# When true a dict {col1:, col2 , col3......} will be returned
-# When false, a 1-dimension raw array will be returned ['row 1', 'row 2',...]
-# Also the file_header will also be returned as second var when Is_dict = false
 
 
-def get_data_from_csv(file_name, rename_column, auto_convert, Is_dict):
+def get_data_from_csv(file_name: str,
+    rename_column: list,
+    auto_convert: bool,
+    Is_dict: bool) -> dict | list:
+    """
+        This is for fetching data from a csv file, the use dictify function to 
+        transform the data to a dict, you can also choose to return a raw list
+        by set Is_dict to False.
+
+        Args:
+            file_name: The file name should contain '.csv' at the end of the
+            string and the function will read the string to find the csv in you
+            laptop.
+            rename_column: This is the list of the header, and it is used for
+            generating keys for the returned dict, please note that only one
+            dimensional array can be supported, and when Is_dict = False, this
+            argument will not be used, beacuse the function no longer need to
+            generate keys the dict returned, and it return a list instead.
+            auto_convert: This is a bool switch to determine whether numbers in
+            str will be converted to int or float form in the returned list
+            Is_dict: set true to require the function return a list, while False
+            will return a raw list instead
+        returns:
+            The return will be a dict, which is a processed dict of all the data
+            from the csv file, in a row
+            of csv,we have index, student number, and grade for a particular
+            student. Or if Is_dict = False, a raw list from the csv will be
+            returned.
+        examples:
+            e.g.enter file_name = "students_grades.csv" it will find the file
+            in your laptop, In the csv we have
+            index   student number   grade  level
+               1      200001           79     A*
+               2      200002           43     D
+               3      200003           66     A
+            will return{'index':[1,2,3],'student number':
+            [200001,200002,200003],grade:[79,43,66], grade:['79','43','66']},
+            or ['1,200001,79,A*', '2,200002,43,D', '3,200003,66,A'] when
+            Is_dict = False
+        """
     # set an initial data dictionary
     data = {}
     # check the str to confirm the csv file is on
@@ -118,33 +170,75 @@ def get_data_from_csv(file_name, rename_column, auto_convert, Is_dict):
     file.close()
     return data
 # This function is only for bar, barh and plot chart adjust
-# This is allowed argument
-# grid_style: dict, title: str/dict, xlim/ylim: list/others
-# (others will not limit the boundary),  xlabel, ylabel:dict/str
 """Clarification: This is a function made in test.py for the past paper 2024Q5
 and it was created and moved to tool.py as other tool function in 29/11/2026
-so it is a re-use of prevariously made code. Who created it? I myself(not AI)
+it is a use of pre-write code. Who created it? I myself(not AI)
 write and test it based on some python instruction for different kwargs used in
 plt matplotlib.pyplot functions, but in debug step and further concern,
 some proper AI instruction is asked"""
 
 
 
-def quick_graph(grid_style, title, xlim, ylim, xlabel, ylabel, xticks, yticks):
-    # For kwargs, we have '--' for default mode when
-    # key "linestyle" not be found, and also all the common used kwargs is in
-    # the grid(), title(), xlim(), ylim(), xlabel(), ylabel(), and the default
-    # value are all set.e.g.grid_style.get("color", 'grey') will find the color
-    # by the key"color", when it successsfully get it by key, the value will be
-    # the function user entered value, but when it fail to get it by key,
-    # the default value 'grey' will be used, all other kwargs are the same as
-    # the color kwarg.
-    # Write the grid for the graph
-    plt.grid(linestyle=grid_style.get("linestyle", '--')
-    , color=grid_style.get("color", 'grey'))
-    # Write the title for the graph, when it is dict, default value is on
-    # and the kwarg in the dict will be detected and used, others will be
-    # in the default mode,
+def quick_graph(grid_style: dict | None,
+                title: dict | str,
+                xlim: list | None,
+                ylim: list | None,
+                xlabel: dict | str | None,
+                ylabel: dict | str | None,
+                xticks: dict | int | float | None,
+                yticks: dict | int | float | None):
+    """
+        This is a quick graph function for deal with all graph format problems
+        please note that the function can only work when matplotlib.pyplot is
+        imported.
+        Args:
+            grid_style: This is used for generate grid for a bar, barh, plot
+            graph, please set it to None when you need pie chart
+            title: This is for write the title for a chart, it cannot be set
+            to None, because all graph need one
+            xlim: This is used for limit the x value in a garph, and it is only
+            used for bar, barh, plot graph, not pie, please enter None for
+            pie chart. Please note it only support a one dimensional list with
+            two number, which the first means low limit, the second means high
+            limit.
+            ylim: This is used for limit the y value in a garph, and it is only
+            used for bar, barh, plot graph, not pie, please enter None for
+            pie chart. Please note it only support a one dimensional list with
+            two number, which the first means low limit, the second means high
+            limit.
+            xlabel: This is used for write the x value in a garph, and it is only
+            used for bar, barh, plot graph, not pie, please enter None for
+            pie chart.
+            ylabel: This is used for limit the y value in a garph, and it is only
+            used for bar, barh, plot graph, not pie, please enter None for
+            pie chart.
+            xticks: set your xticks for bar, barh, plot graph, not pie,
+            please enter None for pie chart. When enter a number int or float
+            , this will used to set the commonly used rotation value
+            yticks: set your yticks for bar, barh, plot graph, not pie,
+            please enter None for pie chart. When enter a number int or float
+            , this will used to set the commonly used rotation value
+        returns:
+            no returns
+    """
+    # For all kwargs, we have default mode when we cannot get info from it from
+    # given dict, all kwargs we check from the dict from arguments are commonly
+    # used kwargs for following functions from matplotlib.pyplot
+    # grid(), title(), xlim(), ylim(), xlabel(), ylabel(), xticks()
+    # e.g. in plt.grid(linestyle=grid_style.get("linestyle", '--')
+    #    , color=grid_style.get("color", 'grey'))
+    # The grid_style will be a dict, then the code will use get() from dict
+    # to find the key in dict which is Kwargs in plt.grid(), when fail to find
+    # defalut value '--' will be used.all other, dict argument will be processed
+    # in the same way in all matplotlib function used in this function
+    # almost all argument can be set to None for the plt function not to run
+    # especially in pie chart, it don't need many of the plt function to format
+    # the graph.
+    # Write the grid for the graph, when it is dict, for None, we don't run it
+    if type(grid_style) is dict:
+        plt.grid(linestyle=grid_style.get("linestyle", '--')
+        , color=grid_style.get("color", 'grey'))
+    # Write the title for the graph, when it is dict
     if type(title) is dict:
         plt.title(title.get("text", 'title'),
     weight=title.get("weight", 'bold'),
@@ -152,21 +246,16 @@ def quick_graph(grid_style, title, xlim, ylim, xlabel, ylabel, xticks, yticks):
     pad=title.get("pad", 12),
     color=title.get("color", "black"),
     loc=title.get("loc", "center"))
-    # but when it is a str, only the str will be entered into the argument for
-    # the title function in plt to write the title
+    # When it is a str, we will write it in the simpliest way in plt.title
     else:
         plt.title(title)
-    # please note that, if a non list object entered, the function will assume
-    # the user do not need limit for x or y axis
-    # but when a list entered, the xlim[0] will be the minimum, xlim[1] will be
-    # the maximum, as the same as ylim[0], ylim[1].
-    # set xlim and ylim
+    # we will only set a xlim or ylim when a list entered.
+    # It will use the first number in list as minimum, second as maximum
     if type(xlim) is list:
         plt.xlim(xlim[0], xlim[1])
+    # ylim as same as xlim
     if type(ylim) is list:
         plt.ylim(ylim[0], ylim[1])
-    # when xlabel is a dict, it will use the get function of dict as the title
-    # function do as above comment for title said
     # write xlabel for the graph
     if type(xlabel) is dict:
         plt.xlabel(xlabel.get("text", 'x'),
@@ -175,12 +264,10 @@ def quick_graph(grid_style, title, xlim, ylim, xlabel, ylabel, xticks, yticks):
     color=xlabel.get("color", "black"),
     labelpad=xlabel.get("labelpad", 5),
     loc=xlabel.get("loc", "center"))
-    # when it is not a dict, function will assume it as a str
-    # and enter it to the plt xlabel() function to
-    # draw x-label for the graph as above comment for title said
-    else:
+    # when it is a str, we will write the label in the simpliest way plt.xlabel
+    elif type(xlabel) is str:
         plt.xlabel(xlabel)
-    # write y-label for graph, as comment above as x-label
+    # the y_label will be the same as xlabel
     if type(ylabel) is dict:
         plt.ylabel(ylabel.get("text", 'y'),
     weight=ylabel.get("weight", 'bold'),
@@ -189,27 +276,84 @@ def quick_graph(grid_style, title, xlim, ylim, xlabel, ylabel, xticks, yticks):
     labelpad=ylabel.get("labelpad", 5),
     loc=ylabel.get("loc", "center"))
     # write y-label for graph, as comment above as x-label
-    else:
+    elif type(ylabel) is str:
         plt.ylabel(ylabel)
     # adjust xticks based on argument requirement
     if type(xticks) is dict:
         plt.xticks(rotation=xticks.get("rotation", 60),
     fontweight=xticks.get("weight", 'normal'),
     ha=xticks.get("ha", "center"),
-    va=xticks.get("va", "center"),
+    va=xticks.get("va", "top"),
     color=xticks.get("color", "black"))
-    else:
-        plt.xticks(rotation=60)
+    elif type(xticks) is float or type(xticks) is int:
+        plt.xticks(rotation=xticks)
     # adjust yticks based on argument requirement
     if type(yticks) is dict:
         plt.yticks(rotation=yticks.get("rotation", 0),
     fontweight=yticks.get("weight", 'normal'),
-    ha=yticks.get("ha", "center"),
+    ha=yticks.get("ha", "right"),
     va=yticks.get("va", "center"),
     color=yticks.get("color", "black"))
-    else:
-        plt.yticks(rotation=0)
+    elif type(yticks) is float or type(yticks) is int:
+        plt.yticks(rotation=xticks)
     # make the graph fit the picture
     plt.tight_layout()
     # show the drawed graph
     plt.show()
+# This will write the processed data into a txt file for checking.
+"""Clarification: This function is copied from tool.py
+place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py
+It is a tool write and test by me last week, it is a use of pre-write code
+and AI using announcement:
+During debugging step, boarding the application of the function
+and comment making, some proper AI suggestion is applied
+it is a use of pre-write code from tool.py
+place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py"
+"""
+
+
+def write_txt(txt_name: str | None, data: list | dict, space: str):
+    """
+        This will write the processed data into a txt file for checking.
+        Args:
+            txt_name: This is for open a named file or create a new file use
+            the gived name, If enter None, the default name 'test.txt' will be
+            generate.
+            data: When data is a list, the function will write them line by line
+            using the third argument space between data in same row, please note
+            only one dimensional array is supported, and each object in argument
+            should be str, which represent every row in csv file. When data is
+            a dict, The function will directly convert them to str then print.
+            space: the space is used for replacing ',' in each line in given
+            list.
+        returns:
+            no returns
+    """
+    # When data is dict, process it as said above
+    if type(data) is dict:
+        # open a file, when txt_name is None, use defalut name "text.txt"
+        # else use the given name
+        file = open("text.txt" if txt_name is None else txt_name, "w")
+        # write the data into the file
+        file.write(str(data))
+        # close the file
+        file.close()
+    else:
+        # convert the data into a two demensional array
+        data_row = [i.strip().split(',') for i in data]
+        # set a loop index
+        n = 0
+        # loop all list element in the two demensional array
+        for i in data_row:
+            # make them into a row again
+            data[n] = space.join(i) + '\n'
+            # index plus 1 for each loop
+            n += 1
+        # open a file, when txt_name is None, use defalut name "text.txt"
+        # else use the given name
+        file = open("text.txt" if txt_name is None else txt_name, "w")
+        # write the data into the file
+        for i in data:
+            file.write(i)
+        # close the file
+        file.close()
