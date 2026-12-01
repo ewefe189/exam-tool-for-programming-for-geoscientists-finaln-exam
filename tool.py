@@ -100,9 +100,9 @@ place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py"
 
 
 def get_data_from_csv(file_name: str,
-    rename_column: list,
+    rename_column: list | None,
     auto_convert: bool,
-    Is_dict: bool) -> dict | list:
+    Is_dict: bool) -> dict | tuple[list, list]:
     """
         This is for fetching data from a csv file, the use dictify function to 
         transform the data to a dict, you can also choose to return a raw list
@@ -120,7 +120,7 @@ def get_data_from_csv(file_name: str,
             auto_convert: This is a bool switch to determine whether numbers in
             str will be converted to int or float form in the returned list
             Is_dict: set true to require the function return a list, while False
-            will return a raw list instead
+            will return a tuple(list, header)instead
         returns:
             The return will be a dict, which is a processed dict of all the data
             from the csv file, in a row
@@ -164,6 +164,8 @@ def get_data_from_csv(file_name: str,
         for i in file_data:
             file_data[n] = i.strip()
             n += 1
+        # close the file
+        file.close()
         # modified in 27/11/2026, return both file_data and file_header
         return file_data, file_header
     # close the file
@@ -295,7 +297,7 @@ def quick_graph(grid_style: dict | None,
     va=yticks.get("va", "center"),
     color=yticks.get("color", "black"))
     elif type(yticks) is float or type(yticks) is int:
-        plt.yticks(rotation=xticks)
+        plt.yticks(rotation=yticks)
     # make the graph fit the picture
     plt.tight_layout()
     # show the drawed graph
@@ -333,7 +335,7 @@ def write_txt(txt_name: str | None, data: list | dict, space: str):
     if type(data) is dict:
         # open a file, when txt_name is None, use defalut name "text.txt"
         # else use the given name
-        file = open("text.txt" if txt_name is None else txt_name, "w")
+        file = open("test.txt" if txt_name is None else txt_name, "w")
         # write the data into the file
         file.write(str(data))
         # close the file
@@ -343,17 +345,19 @@ def write_txt(txt_name: str | None, data: list | dict, space: str):
         data_row = [i.strip().split(',') for i in data]
         # set a loop index
         n = 0
+        # copy a piece of data for further processing
+        data_copy = []
         # loop all list element in the two demensional array
         for i in data_row:
             # make them into a row again
-            data[n] = space.join(i) + '\n'
+            data_copy.append(space.join(i) + '\n')
             # index plus 1 for each loop
             n += 1
         # open a file, when txt_name is None, use defalut name "text.txt"
         # else use the given name
         file = open("text.txt" if txt_name is None else txt_name, "w")
         # write the data into the file
-        for i in data:
+        for i in data_copy:
             file.write(i)
         # close the file
         file.close()
