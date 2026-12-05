@@ -27,7 +27,7 @@ if auto_convert:
     # converted to int and float based on their form
     try:
         if float(l_1[n]).is_integer():
-        my_dict[s].append(int(l_1[n]))
+            my_dict[s].append(int(l_1[n]))
 else:
         my_dict[s].append(float(l_1[n]))
     except ValueError:
@@ -339,7 +339,7 @@ def write_txt(txt_name: str | None, data: list | dict, space: str):
     """
     # When data is dict, process it as said above
     if type(data) is dict:
-        # open a file, when txt_name is None, use defalut name "text.txt"
+        # open a file, when txt_name is None, use defalut name "test.txt"
         # else use the given name
         file = open("test.txt" if txt_name is None else txt_name, "w")
         # write the data into the file
