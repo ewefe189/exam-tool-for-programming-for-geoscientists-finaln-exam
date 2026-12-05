@@ -1,4 +1,12 @@
 import matplotlib.pyplot as plt
+"""AI using announcement: For all functions that clarify I write it before the
+class exam, AI might be only used during the earlier development
+of these functions before this class exam. During debugging step,
+boarding the application of the function and comment making,
+some proper AI suggestion is applied, No AI tool used in this class test.
+All question logic written in exam is my own work.
+I promise that I obey the rules of this class test whole time.
+"""
 """Clarification: This function is modified from homework3 that
 I submited to ESESIS
 Something I modify to make it to be used in more occasion:
@@ -20,8 +28,6 @@ else:
         my_dict[s].append(l_1[n])
 original form: The work submission time in ESESIS
 It is modified after the first submission
-AI using announcement: During debugging step, boarding the application of the function
-and comment making, some proper AI suggestion is applied
 """
 """place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py"
 """
@@ -90,10 +96,10 @@ def dictify(ls: list, lst: list, auto_convert: bool) -> dict:
                 my_dict[s].append(l_1[n])
             n += 1  # add 1 for the index for the next loop to get correct l[n]
     return my_dict  # return the final dict
-"""Clarification: This function all written by me in after-class free time
-All things the function do is some easy and basic things, fetch data from
-original csv file, use dictify() above to process the data or just return raw
-one. it is a use of pre-write code from tool.py
+"""Clarification: This function is pre-written by me in after-class free time
+before the class test,This is used to fetch data from original csv file,
+use dictify() above to process the data or just return raw one.
+it is a use of pre-write code from tool.py
 place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py"
 """
 # This is used for fetch all data from a csv file
@@ -144,7 +150,7 @@ def get_data_from_csv(file_name: str,
     # check the str to confirm the csv file is on
     if ".csv" not in file_name:
         print("Error, no csv file detected")
-        return ValueError
+        return None
     # open and read the data from csv file
     file = open(file_name, "r")
     # read the headline
@@ -173,11 +179,9 @@ def get_data_from_csv(file_name: str,
     return data
 # This function is only for bar, barh and plot chart adjust
 """Clarification: This is a function made in test.py for the past paper 2024Q5
-and it was created and moved to tool.py as other tool function in 29/11/2026
-it is a use of pre-write code. Who created it? I myself(not AI)
-write and test it based on some python instruction for different kwargs used in
-plt matplotlib.pyplot functions, but in debug step and further concern,
-some proper AI instruction is asked"""
+and I created and moved to tool.py as other tool function
+it is a use of pre-write code by me. 
+"""
 
 
 
@@ -303,14 +307,9 @@ def quick_graph(grid_style: dict | None,
     # show the drawed graph
     plt.show()
 # This will write the processed data into a txt file for checking.
-"""Clarification: This function is copied from tool.py
+"""Clarification: This function is copied from tool.py pre-written by me 
 place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py
-It is a tool write and test by me last week, it is a use of pre-write code
-and AI using announcement:
-During debugging step, boarding the application of the function
-and comment making, some proper AI suggestion is applied
-it is a use of pre-write code from tool.py
-place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py"
+I write it in free time for writing dict or list to a txt file
 """
 
 
