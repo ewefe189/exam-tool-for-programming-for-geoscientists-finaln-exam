@@ -180,7 +180,8 @@ def get_data_from_csv(file_name: str,
 # This function is only for bar, barh and plot chart adjust
 """Clarification: This is a function made in test.py for the past paper 2024Q5
 and I created and moved to tool.py as other tool function
-it is a use of pre-write code by me. 
+it is a use of pre-write code by me.
+place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py
 """
 
 
