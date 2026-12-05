@@ -8,9 +8,8 @@ All question logic written in exam is my own work.
 I promise that I obey the rules of this class test whole time.
 Also, all the record of the tool functions or code I will used in final exam
 can be found in Github in my private account
-email: q2345678901015@163.com
-password: Hqk296426072\
-but it will need a vaildation code to sign in in new devices
+but it will need a vaildation code to sign in new devices,
+so if anything you need to check my github account, I will help
 I set the repository to private to prevent other students to look that
 might cause plagarism problems.
 """
