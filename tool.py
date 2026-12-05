@@ -8,13 +8,13 @@ All question logic written in exam is my own work.
 I promise that I obey the rules of this class test whole time.
 Also, all the record of the tool functions or code I will used in final exam
 can be found in Github in my private account
-but it will need a vaildation code to sign in new devices,
+but it will need a verification code to sign in new devices,
 so if anything you need to check my github account, I will help
 I set the repository to private to prevent other students to look that
 might cause plagarism problems.
 """
 """Clarification: This function is modified from homework3 that
-I submited to ESESIS
+I submitted to ESESIS
 Something I modify to make it to be used in more occasion:
 # This is for dealing with some destroyed file
 if l_1 == ['"']:
@@ -105,7 +105,7 @@ def dictify(ls: list, lst: list, auto_convert: bool) -> dict:
 """Clarification: This function is pre-written by me in after-class free time
 before the class test,This is used to fetch data from original csv file,
 use dictify() above to process the data or just return raw one.
-it is a use of pre-write code from tool.py
+it is a use of pre-written code from tool.py
 place:route = r"C:\\Users\\HI\\Desktop\\codes\\instruction\\tool.py"
 """
 # This is used for fetch all data from a csv file
@@ -127,7 +127,7 @@ def get_data_from_csv(file_name: str,
             rename_column: This is the list of the header, and it is used for
             generating keys for the returned dict, please note that only one
             dimensional array can be supported, and when Is_dict = False, this
-            argument will not be used, beacuse the function no longer need to
+            argument will not be used, because the function no longer need to
             generate keys the dict returned, and it return a list instead.
             auto_convert: This is a bool switch to determine whether numbers in
             str will be converted to int or float form in the returned list
@@ -214,7 +214,7 @@ def quick_graph(grid_style: dict | None,
             pie chart. Please note it only support a one dimensional list with
             two number, which the first means low limit, the second means high
             limit.
-            ylim: This is used for limit the y value in a garph, and it is only
+            ylim: This is used for limit the y value in a graph, and it is only
             used for bar, barh, plot graph, not pie, please enter None for
             pie chart. Please note it only support a one dimensional list with
             two number, which the first means low limit, the second means high
@@ -242,7 +242,7 @@ def quick_graph(grid_style: dict | None,
     #    , color=grid_style.get("color", 'grey'))
     # The grid_style will be a dict, then the code will use get() from dict
     # to find the key in dict which is Kwargs in plt.grid(), when fail to find
-    # defalut value '--' will be used.all other, dict argument will be processed
+    # default value '--' will be used.all other, dict argument will be processed
     # in the same way in all matplotlib function used in this function
     # almost all argument can be set to None for the plt function not to run
     # especially in pie chart, it don't need many of the plt function to format
@@ -325,7 +325,7 @@ def write_txt(txt_name: str | None, data: list | dict, space: str):
         This will write the processed data into a txt file for checking.
         Args:
             txt_name: This is for open a named file or create a new file use
-            the gived name, If enter None, the default name 'test.txt' will be
+            the given name, If enter None, the default name 'test.txt' will be
             generate.
             data: When data is a list, the function will write them line by line
             using the third argument space between data in same row, please note
