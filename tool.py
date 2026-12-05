@@ -11,6 +11,8 @@ can be found in Github in my private account
 email: q2345678901015@163.com
 password: Hqk296426072\
 but it will need a vaildation code to sign in in new devices
+I set the repository to private to prevent other students to look that
+might cause plagarism problems.
 """
 """Clarification: This function is modified from homework3 that
 I submited to ESESIS
