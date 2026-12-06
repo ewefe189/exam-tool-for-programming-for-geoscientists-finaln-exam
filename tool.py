@@ -7,7 +7,8 @@ some proper AI suggestion is applied, No AI tool used in this class test.
 All question logic written in exam is my own work.
 I promise that I obey the rules of this class test whole time.
 Also, all the record of the tool functions or code I will used in final exam
-can be found in Github in my private account
+can be found in Github in my private account, and the repository is
+https://github.com/ewefe189/exam-tool-for-programming-for-geoscientists-finaln-exam
 but it will need a verification code to sign in new devices,
 so if anything you need to check my github account, I will help
 I set the repository to private to prevent other students to look that
